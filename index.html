@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobTracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <strong>JobTracker</strong>
+    <button class="tab active" data-tab="tracker">Tracker</button>
+    <button class="tab" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="watch">Watch</button>
+    <span class="spacer"></span>
+    <button id="exportBtn" class="ghost">Export</button>
+    <label class="ghost btn">Import
+      <input id="importFile" type="file" accept="application/json" hidden>
+    </label>
+  </header>
+
+  <main>
+    <section id="tab-tracker">
+      <form id="addForm" class="card form-row">
+        <input name="title" required placeholder="Job title">
+        <input name="company" placeholder="Company">
+        <input name="location" placeholder="Location">
+        <input name="url" type="url" placeholder="Apply link">
+        <input name="followup" type="date" title="Follow-up date">
+        <button class="primary">Add job</button>
+      </form>
+      <div id="board" class="board"></div>
+    </section>
+
+    <section id="tab-dashboard" hidden>
+      <div id="tiles" class="tiles"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Applications per week</h2>
+          <div id="chart"></div>
+          <div class="goalrow">
+            <span id="goalText"></span>
+            <label>Weekly goal
+              <input id="goalInput" type="number" min="1" max="100">
+            </label>
+          </div>
+          <div class="bar"><div id="goalBar"></div></div>
+        </div>
+        <div class="card">
+          <h2>Funnel (ever reached)</h2>
+          <div id="funnel"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Follow-ups due</h2><ul id="followups" class="list"></ul></div>
+        <div class="card"><h2>Upcoming interviews</h2><ul id="interviews" class="list"></ul></div>
+      </div>
+    </section>
+
+    <section id="tab-watch" hidden>
+      <form id="watchForm" class="card form-row">
+        <input name="input" required placeholder="Greenhouse or Lever careers link, or a board name" style="flex:3">
+        <select name="provider">
+          <option value="">Provider: auto</option>
+          <option value="greenhouse">Greenhouse</option>
+          <option value="lever">Lever</option>
+        </select>
+        <input name="name" placeholder="Display name (optional)">
+        <button class="primary">Watch</button>
+      </form>
+      <p id="watchMsg" class="msg"></p>
+      <div class="card">
+        <div class="row-between">
+          <h2>Watched</h2>
+          <button id="refreshAll" class="ghost">Refresh all</button>
+        </div>
+        <ul id="watchedList" class="list"></ul>
+      </div>
+      <div class="card form-row">
+        <input id="watchFilter" placeholder="Filter title or location" style="flex:3">
+        <label><input id="onlyNew" type="checkbox"> New only</label>
+      </div>
+      <ul id="watchJobs" class="list cards"></ul>
+    </section>
+  </main>
+
+  <dialog id="drawer"></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
